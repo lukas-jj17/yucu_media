@@ -98,10 +98,21 @@
 
         <div class="section-bar">
           <span class="section-index">01 / Etalase Produk</span>
-          <span class="section-meta">2 Produk Tersedia</span>
+          <span class="section-meta" id="productCount">2 Produk Tersedia</span>
         </div>
 
-        <div class="product-grid">
+        <!-- Pencarian Cepat (Cari Nomor Kode atau Nama Produk) -->
+        <div class="catalog-search-wrap">
+          <input
+            type="search"
+            id="catalogSearch"
+            class="catalog-search-input"
+            placeholder="Cari nomor kode (misal: 001, 002) atau nama produk..."
+            aria-label="Cari produk berdasarkan kode atau nama"
+          >
+        </div>
+
+        <div class="product-grid" id="productGrid">
 
           <!-- PRODUK 001 -->
           <article class="product-item">
@@ -305,6 +316,253 @@
       <a href="#atas" class="back-top">Kembali ke atas ↑</a>
     </div>
   </footer>
+
+  <!-- =========================================================
+       INTEGRASI GOOGLE SHEETS (TAMBAH PRODUK TANPA CODING)
+       Menggunakan link publikasi CSV resmi Google Sheets (CORS: *).
+       ========================================================= -->
+  <script>
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeBnl-_7pb3UghYaTWFDt8AAXQLtph8vqINqqWG6CvpBzUln0gEVciLd88tbVtLGqiOfr08XNXpFAX/pub?output=csv";
+
+    // Data bawaan (tampil sementara saat loading atau jika sedang offline)
+    const DEFAULT_PRODUCTS = [
+      {
+        kode: "001",
+        nama: "Sabrina Rib Top",
+        kategori: "Atasan · Knit Rib",
+        badge: "Best Seller",
+        deskripsi: "Atasan model sabrina off-shoulder dari bahan knit rib stretch yang lembut dan adem. Tersedia pilihan warna netral cokelat, putih, khaki, dan hitam.",
+        link_shopee: "https://s.shopee.co.id/1BODQNY8If",
+        foto: "assets/product-001-sabrina.jpg"
+      },
+      {
+        kode: "002",
+        nama: "Ravenna Lace Top",
+        kategori: "Atasan · Lace Blouse",
+        badge: "Trending",
+        deskripsi: "Atasan lace putih bergaya feminin dengan aksen pita di bagian dada dan potongan lengan ruffle halus. Pas dipadukan dengan rok maupun celana bahan.",
+        link_shopee: "https://s.shopee.co.id/3Vm8CZohgP",
+        foto: "assets/product-002-ravenna.jpg"
+      }
+    ];
+
+    let allProducts = [...DEFAULT_PRODUCTS];
+
+    // Ubah link share Google Drive otomatis menjadi link foto langsung
+    function normalizePhotoUrl(url) {
+      if (!url) return "assets/yucu-logo.jpg";
+      const trimmed = String(url).trim();
+      const driveMatch =
+        trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/drive\.google\.com\/uc\?.*id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w1000`;
+      }
+      return trimmed;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Parser CSV standar (aman untuk deskripsi yang mengandung koma atau tanda kutip)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, "");
+
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (c === '"') {
+            inQuotes = false;
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (c === "\r" && next === "\n") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (c === "\n" || c === "\r") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += c;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell !== ""));
+    }
+
+    function rowsToProducts(rows) {
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => String(h || "").trim().toLowerCase().replace(/\s+/g, "_"));
+      const idx = (names) => {
+        for (const n of names) {
+          const i = headers.indexOf(n);
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
+
+      const iKode = idx(["kode", "no", "nomor", "code"]);
+      const iNama = idx(["nama", "nama_produk", "produk", "title"]);
+      const iKat = idx(["kategori", "category", "jenis"]);
+      const iBadge = idx(["badge", "label", "status"]);
+      const iDesc = idx(["deskripsi", "keterangan", "description"]);
+      const iLink = idx(["link_shopee", "shopee", "link", "url"]);
+      const iFoto = idx(["foto", "gambar", "image", "link_foto", "foto_url"]);
+
+      return rows.slice(1).map((cols, index) => {
+        const nama = iNama >= 0 ? String(cols[iNama] || "").trim() : "";
+        const link = iLink >= 0 ? String(cols[iLink] || "").trim() : "";
+        if (!nama && !link) return null;
+        const rawKode = (iKode >= 0 && cols[iKode] !== undefined && String(cols[iKode]).trim() !== "")
+          ? String(cols[iKode]).trim()
+          : String(index + 1);
+        const formattedKode = /^\d+$/.test(rawKode) ? rawKode.padStart(3, "0") : rawKode;
+        return {
+          kode: formattedKode,
+          nama: nama || "Produk YUCU Media",
+          kategori: (iKat >= 0 && cols[iKat]) ? String(cols[iKat]).trim() : "Koleksi YUCU",
+          badge: (iBadge >= 0 && cols[iBadge]) ? String(cols[iBadge]).trim() : "",
+          deskripsi: (iDesc >= 0 && cols[iDesc]) ? String(cols[iDesc]).trim() : "Produk rekomendasi pilihan dari YUCU Media.",
+          link_shopee: link || "https://shopee.co.id",
+          foto: normalizePhotoUrl(iFoto >= 0 ? cols[iFoto] : "")
+        };
+      }).filter(Boolean);
+    }
+
+    function renderProducts(query = "") {
+      const grid = document.getElementById("productGrid");
+      const countEl = document.getElementById("productCount");
+      if (!grid) return;
+
+      const q = query.toLowerCase().trim();
+      const filtered = allProducts.filter(p =>
+        !q ||
+        p.kode.toLowerCase().includes(q) ||
+        p.nama.toLowerCase().includes(q) ||
+        p.kategori.toLowerCase().includes(q) ||
+        p.deskripsi.toLowerCase().includes(q)
+      );
+
+      if (countEl) {
+        countEl.textContent = q
+          ? `${filtered.length} dari ${allProducts.length} Produk`
+          : `${allProducts.length} Produk Tersedia`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="catalog-empty">
+            Produk dengan kata kunci "<strong>${escapeHtml(query)}</strong>" tidak ditemukan.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-item">
+          <a href="${escapeHtml(p.link_shopee)}" target="_blank" rel="noopener noreferrer" class="product-media">
+            <img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.kode)} ${escapeHtml(p.nama)}" class="product-photo" loading="lazy" onerror="this.src='assets/yucu-logo.jpg'">
+            <span class="product-number">NO. ${escapeHtml(p.kode)}</span>
+          </a>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-tag">${escapeHtml(p.kategori)}</span>
+              ${p.badge ? `<span class="product-status">${escapeHtml(p.badge)}</span>` : ""}
+            </div>
+            <h2 class="product-title">${escapeHtml(p.nama)}</h2>
+            <p class="product-desc">${escapeHtml(p.deskripsi)}</p>
+            <div class="product-bottom">
+              <span class="shopee-note">Harga &amp; voucher mengikuti akun Shopee</span>
+              <a href="${escapeHtml(p.link_shopee)}" target="_blank" rel="noopener noreferrer" class="btn-shopee">
+                <span>Cek di Shopee</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Fallback JSONP jika dibuka lewat file:// (membutuhkan akses Share = Anyone with the link)
+    window.yucuHandleSheetResponse = function (response) {
+      if (!response || response.status !== "ok" || !response.table) return;
+      const cols = (response.table.cols || []).map(c => c.label || "");
+      const bodyRows = (response.table.rows || []).map(r =>
+        (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.v) : "")
+      );
+      const hasLabels = cols.some(l => l.trim() !== "");
+      const parsed = rowsToProducts(hasLabels ? [cols, ...bodyRows] : bodyRows);
+      if (parsed.length > 0) {
+        allProducts = parsed;
+        const searchInput = document.getElementById("catalogSearch");
+        renderProducts(searchInput ? searchInput.value : "");
+      }
+    };
+
+    function loadViaJsonpFallback() {
+      const script = document.createElement("script");
+      script.src = `https://docs.google.com/spreadsheets/d/1A5wjmU1DOa0obbL86o7h1riO3MEX6X4hvOKOwpxVdcc/gviz/tq?gid=0&headers=1&tqx=responseHandler:yucuHandleSheetResponse&_t=${Date.now()}`;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    async function loadFromGoogleSheets() {
+      if (!GOOGLE_SHEET_CSV_URL) return;
+      try {
+        // Tanpa custom header/cache option agar tidak memicu CORS preflight
+        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}&_t=${Date.now()}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const parsed = rowsToProducts(parseCSV(csvText));
+        if (parsed.length > 0) {
+          allProducts = parsed;
+          const searchInput = document.getElementById("catalogSearch");
+          renderProducts(searchInput ? searchInput.value : "");
+          return;
+        }
+      } catch (err) {
+        console.warn("Fetch CSV diblokir (biasanya saat buka via file://), mencoba JSONP...", err);
+        loadViaJsonpFallback();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("catalogSearch");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => renderProducts(e.target.value));
+      }
+      loadFromGoogleSheets();
+    });
+  </script>
 
 </body>
 </html>
