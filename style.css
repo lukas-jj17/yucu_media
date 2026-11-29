@@ -1,0 +1,833 @@
+/* ==========================================================================
+   YUCU MEDIA — PURE HTML & CSS
+   Midnight Navy (#0b192e) & Cobalt Blue (#0047ab) Fluid Auto-Layout
+   ========================================================================== */
+
+:root {
+  --bg: #eef2f8;
+  --surface: #ffffff;
+  --surface-tint: #f4f7fc;
+
+  --midnight: #0b192e;
+  --midnight-2: #122645;
+  --cobalt: #0047ab;
+  --cobalt-bright: #1a64d6;
+  --cobalt-soft: #e3edfc;
+  --cobalt-border: #adc8f2;
+  --yucu-yellow: #ffd200;
+
+  --ink: #0b192e;
+  --ink-soft: #3d4f6b;
+  --ink-muted: #697a96;
+
+  --line: #d4dfef;
+  --line-dark: rgba(255, 255, 255, 0.14);
+
+  --shopee: #ee4d2d;
+  --shopee-hover: #d4391a;
+
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Fluid Container — Lega di Laptop, Pas di HP */
+.container {
+  width: min(92%, 1240px);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   HEADER: MIDNIGHT NAVY SOLID + AKSEN COBALT BLUE
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 25, 46, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--cobalt);
+  color: #ffffff;
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding-block: clamp(0.8rem, 1.5vw, 1.05rem);
+}
+
+/* Brand Left */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: clamp(44px, 4vw, 52px);
+  height: clamp(44px, 4vw, 52px);
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 71, 171, 0.4);
+  transition: transform 0.3s var(--ease);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.brand-sub {
+  font-size: clamp(0.74rem, 1vw, 0.82rem);
+  color: #93b8f5;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Right Side: Nav + Social Chips */
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.65rem, 1.6vw, 1.25rem);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.8vw, 1.6rem);
+}
+
+.main-nav a {
+  font-size: clamp(0.88rem, 1.1vw, 0.96rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: var(--yucu-yellow);
+  transition: width 0.25s var(--ease);
+}
+
+.main-nav a:hover {
+  color: #ffffff;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+.header-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.header-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: clamp(0.8rem, 1vw, 0.86rem);
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.2s var(--ease);
+}
+
+.social-chip:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt-bright);
+  transform: translateY(-1px);
+}
+
+.social-chip--wa {
+  background: var(--cobalt);
+  border-color: var(--cobalt-bright);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 71, 171, 0.35);
+}
+
+.social-chip--wa:hover {
+  background: var(--yucu-yellow);
+  border-color: var(--yucu-yellow);
+  color: var(--midnight);
+}
+
+/* ==========================================================================
+   HERO EDITORIAL: MIDNIGHT NAVY & COBALT BLUE BANNER
+   ========================================================================== */
+.hero {
+  background: linear-gradient(135deg, var(--midnight) 0%, var(--midnight-2) 52%, var(--cobalt) 100%);
+  color: #ffffff;
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+  border-bottom: 4px solid var(--cobalt-bright);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: end;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: clamp(0.75rem, 1vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yucu-yellow);
+  background: rgba(0, 71, 171, 0.45);
+  border: 1px solid rgba(147, 184, 245, 0.3);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.15rem;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: #9ec2ff;
+}
+
+.hero-right {
+  padding-bottom: 0.35rem;
+}
+
+.hero-note {
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: clamp(0.9rem, 1.1vw, 0.98rem);
+  font-weight: 700;
+  color: var(--midnight);
+  background: #ffffff;
+  padding: 0.78rem 1.45rem;
+  border-radius: var(--radius-pill);
+  transition: transform 0.25s var(--ease), background 0.2s ease;
+}
+
+.hero-link:hover {
+  background: var(--yucu-yellow);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECTION SHARED BAR
+   ========================================================================== */
+.section {
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 2px solid var(--cobalt);
+}
+
+.section-index {
+  font-size: clamp(0.84rem, 1.1vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--midnight);
+}
+
+.section-meta {
+  font-size: clamp(0.8rem, 1vw, 0.88rem);
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--cobalt);
+  padding: 0.28rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   ETALASE 2 PRODUK — AUTO-LAYOUT PROPORSIONAL LAPTOP & HP
+   ========================================================================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.product-item {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 28px -10px rgba(11, 25, 46, 0.08);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s ease;
+}
+
+.product-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--cobalt);
+  box-shadow: 0 24px 48px -16px rgba(0, 71, 171, 0.2);
+}
+
+.product-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--midnight);
+  overflow: hidden;
+}
+
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.65s var(--ease);
+}
+
+.product-item:hover .product-photo {
+  transform: scale(1.04);
+}
+
+.product-number {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  background: var(--midnight);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(147, 184, 245, 0.4);
+  box-shadow: 0 6px 16px rgba(11, 25, 46, 0.35);
+}
+
+.product-info {
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.product-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.product-status {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--midnight);
+  background: var(--cobalt-soft);
+  border: 1px solid var(--cobalt-border);
+  padding: 0.24rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.product-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--midnight);
+  margin-bottom: 0.75rem;
+}
+
+.product-desc {
+  font-size: clamp(0.94rem, 1.15vw, 1.02rem);
+  color: var(--ink-soft);
+  line-height: 1.65;
+  margin-bottom: 1.65rem;
+  flex-grow: 1;
+}
+
+.product-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--line);
+}
+
+.shopee-note {
+  font-size: clamp(0.8rem, 1vw, 0.86rem);
+  color: var(--ink-muted);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.btn-shopee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--shopee);
+  color: #ffffff;
+  font-size: clamp(0.9rem, 1.1vw, 0.96rem);
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 20px -6px rgba(238, 77, 45, 0.45);
+  transition: background 0.2s ease, transform 0.25s var(--ease);
+}
+
+.btn-shopee .arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+.btn-shopee:hover {
+  background: var(--shopee-hover);
+  transform: translateY(-2px);
+}
+
+.btn-shopee:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   TENTANG YUCU MEDIA & LAYANAN (KONTRAS MIDNIGHT NAVY CARD)
+   ========================================================================== */
+.about-section {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.about-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.16;
+  margin-bottom: 1.35rem;
+  color: var(--midnight);
+}
+
+.about-heading em {
+  font-style: italic;
+  color: var(--cobalt);
+}
+
+.about-story p {
+  font-size: clamp(0.96rem, 1.15vw, 1.05rem);
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 1.1rem;
+}
+
+.about-story p:last-child {
+  margin-bottom: 0;
+}
+
+/* Services Card in Deep Midnight Navy + Cobalt Accents */
+.about-services {
+  background: var(--midnight);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  border-left: 5px solid var(--cobalt-bright);
+  box-shadow: 0 18px 40px -14px rgba(11, 25, 46, 0.28);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 0.9rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.service-row:first-child {
+  padding-top: 0.25rem;
+}
+
+.service-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.25rem;
+}
+
+.service-num {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--yucu-yellow);
+  background: rgba(0, 71, 171, 0.55);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-row h3 {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+}
+
+.service-row p {
+  font-size: clamp(0.88rem, 1.05vw, 0.94rem);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   TIM YUCU MEDIA — AUTO-LAYOUT 4 KOLOM (LAPTOP) / 2 KOLOM (HP)
+   ========================================================================== */
+.team-block {
+  padding-top: 2.5rem;
+  border-top: 1.5px solid var(--line);
+}
+
+.team-label {
+  font-size: clamp(0.84rem, 1.05vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin-bottom: 1.5rem;
+}
+
+.team-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.team-member {
+  background: var(--surface-tint);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.team-member:hover {
+  border-color: var(--cobalt);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(0, 71, 171, 0.22);
+}
+
+.member-photo-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--midnight);
+  overflow: hidden;
+}
+
+.member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.55s var(--ease);
+}
+
+.member-photo--top {
+  object-position: center 22%;
+}
+
+.team-member:hover .member-photo {
+  transform: scale(1.05);
+}
+
+.member-meta {
+  padding: clamp(0.95rem, 1.6vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--midnight);
+  color: #ffffff;
+  border-top: 3px solid var(--cobalt);
+  flex-grow: 1;
+}
+
+.member-name {
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.member-role {
+  font-size: clamp(0.78rem, 0.95vw, 0.85rem);
+  color: #9ec2ff;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   KONTAK & KOLABORASI BRAND (MIDNIGHT NAVY + COBALT BLUE)
+   ========================================================================== */
+.contact-section {
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+}
+
+.contact-banner {
+  background: linear-gradient(135deg, var(--midnight) 0%, var(--midnight-2) 40%, var(--cobalt) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4.5vw, 3.75rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: center;
+  border: 1.5px solid rgba(147, 184, 245, 0.25);
+  box-shadow: 0 24px 50px -16px rgba(11, 25, 46, 0.35);
+}
+
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9ec2ff;
+  margin-bottom: 0.9rem;
+}
+
+.accent-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yucu-yellow);
+}
+
+.contact-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.contact-heading em {
+  font-style: italic;
+  color: var(--yucu-yellow);
+}
+
+.contact-desc {
+  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.btn-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.9rem, 1.1vw, 0.96rem);
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.25s var(--ease), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-contact:hover {
+  transform: translateY(-2px);
+}
+
+.btn-contact--primary {
+  background: var(--yucu-yellow);
+  color: var(--midnight);
+}
+
+.btn-contact--primary:hover {
+  background: #ffffff;
+  color: var(--midnight);
+}
+
+.btn-contact--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-contact--ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   FOOTER (MIDNIGHT NAVY SOLID + GARIS COBALT)
+   ========================================================================== */
+.site-footer {
+  background: var(--midnight);
+  border-top: 3px solid var(--cobalt);
+  color: rgba(255, 255, 255, 0.78);
+  padding-block: 2.25rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: clamp(0.84rem, 1vw, 0.9rem);
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.back-top {
+  font-size: clamp(0.84rem, 1vw, 0.9rem);
+  font-weight: 700;
+  color: var(--yucu-yellow);
+  transition: opacity 0.2s ease;
+}
+
+.back-top:hover {
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   PENYELARASAN HALUS UNTUK LAYAR HP (MENJAGA IDENTITAS SAMA DENGAN LAPTOP)
+   ========================================================================== */
+@media (max-width: 720px) {
+  .header-divider {
+    display: none;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .team-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-shopee {
+    width: 100%;
+  }
+}
