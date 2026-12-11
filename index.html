@@ -7,22 +7,18 @@
   <meta name="description" content="Katalog rekomendasi outfit pilihan dari YUCU Media. Link checkout Shopee resmi, profil agensi, dan informasi kerja sama brand.">
   <link rel="icon" type="image/jpeg" href="assets/yucu-logo.jpg">
 
-  <!-- Editorial Font Pairing: EB Garamond (Display) + DM Sans (UI & Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-  <!-- =========================================================
-       HEADER: LOGO DI KIRI, NAVIGASI & KONTAK SEJAJAR DI ATAS
-       ========================================================= -->
   <header class="site-header">
     <div class="container header-bar">
 
-      <!-- Logo & Nama Brand -->
+      
       <a href="#atas" class="brand">
         <img src="assets/yucu-logo.jpg" alt="Logo YUCU Media" class="brand-logo">
         <div class="brand-text">
@@ -31,7 +27,7 @@
         </div>
       </a>
 
-      <!-- Navigasi & Tautan Sosial Sejajar dengan Logo -->
+      
       <div class="header-right">
         <nav class="main-nav" aria-label="Navigasi Utama">
           <a href="#etalase">Etalase</a>
@@ -69,9 +65,6 @@
 
   <main>
 
-    <!-- =========================================================
-         HERO EDITORIAL (RINGKAS, TIDAK KAKU)
-         ========================================================= -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-left">
@@ -90,9 +83,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         ETALASE PRODUK (2 PRODUK RESMI + FOTO ASLI)
-         ========================================================= -->
     <section id="etalase" class="section catalog-section">
       <div class="container">
 
@@ -101,7 +91,7 @@
           <span class="section-meta" id="productCount">2 Produk Tersedia</span>
         </div>
 
-        <!-- Pencarian Cepat (Cari Nomor Kode atau Nama Produk) -->
+       
         <div class="catalog-search-wrap">
           <input
             type="search"
@@ -114,7 +104,7 @@
 
         <div class="product-grid" id="productGrid">
 
-          <!-- PRODUK 001 -->
+          
           <article class="product-item">
             <a href="https://s.shopee.co.id/1BODQNY8If" target="_blank" rel="noopener noreferrer" class="product-media">
               <img src="assets/product-001-sabrina.jpg" alt="001 Sabrina Rib Top" class="product-photo">
@@ -142,7 +132,7 @@
             </div>
           </article>
 
-          <!-- PRODUK 002 -->
+          
           <article class="product-item">
             <a href="https://s.shopee.co.id/3Vm8CZohgP" target="_blank" rel="noopener noreferrer" class="product-media">
               <img src="assets/product-002-ravenna.jpg" alt="002 Ravenna Lace Top" class="product-photo">
@@ -174,9 +164,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         TENTANG YUCU MEDIA & LAYANAN
-         ========================================================= -->
+
     <section id="tentang" class="section about-section">
       <div class="container">
 
@@ -225,7 +213,6 @@
           </div>
         </div>
 
-        <!-- Susunan Tim dengan Foto Asli Member -->
         <div class="team-block">
           <p class="team-label">Tim YUCU Media</p>
           <div class="team-roster">
@@ -271,9 +258,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KONTAK & KERJA SAMA BRAND
-         ========================================================= -->
     <section id="kontak" class="section contact-section">
       <div class="container">
         <div class="contact-banner">
@@ -307,9 +291,6 @@
 
   </main>
 
-  <!-- =========================================================
-       FOOTER RINGKAS
-       ========================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">© 2026 YUCU Media · Semua tautan produk mengarah ke toko resmi Shopee.</p>
@@ -317,14 +298,9 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       INTEGRASI GOOGLE SHEETS (TAMBAH PRODUK TANPA CODING)
-       Menggunakan link publikasi CSV resmi Google Sheets (CORS: *).
-       ========================================================= -->
   <script>
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQeBnl-_7pb3UghYaTWFDt8AAXQLtph8vqINqqWG6CvpBzUln0gEVciLd88tbVtLGqiOfr08XNXpFAX/pub?output=csv";
 
-    // Data bawaan (tampil sementara saat loading atau jika sedang offline)
     const DEFAULT_PRODUCTS = [
       {
         kode: "001",
@@ -348,7 +324,7 @@
 
     let allProducts = [...DEFAULT_PRODUCTS];
 
-    // Ubah link share Google Drive otomatis menjadi link foto langsung
+    
     function normalizePhotoUrl(url) {
       if (!url) return "assets/yucu-logo.jpg";
       const trimmed = String(url).trim();
